@@ -27,14 +27,17 @@ When I met you in the summer`
 let current = 0;
 let isPlaying = false;
 let playInterval = null;
+let speedMultiplier = 1;
 
-const display = document.getElementById('lyric-display');
-const lineNum  = document.getElementById('line-number');
-const progress = document.getElementById('progress');
-const barFill  = document.getElementById('progress-bar-fill');
-const btnPrev  = document.getElementById('btn-prev');
-const btnNext  = document.getElementById('btn-next');
-const btnPlay  = document.getElementById('btn-play');
+const display      = document.getElementById('lyric-display');
+const lineNum      = document.getElementById('line-number');
+const progress     = document.getElementById('progress');
+const barFill      = document.getElementById('progress-bar-fill');
+const btnPrev      = document.getElementById('btn-prev');
+const btnNext      = document.getElementById('btn-next');
+const btnPlay      = document.getElementById('btn-play');
+const speedSlider  = document.getElementById('speed-slider');
+const speedValue   = document.getElementById('speed-value');
 
 function updateUI() {
   lineNum.textContent  = `line ${current + 1}`;
@@ -71,9 +74,18 @@ function stopPlay() {
   updateUI();
 }
 
-function startPlay() {
-  isPlaying = true;
-  updateUI();
+function getDelay() {
+  return Math.round(2000 / speedMultiplier);
+}
+
+function updateSliderFill() {
+  const min = parseFloat(speedSlider.min);
+  const max = parseFloat(speedSlider.max);
+  const pct = ((speedMultiplier - min) / (max - min)) * 100;
+  speedSlider.style.setProperty('--fill', `${pct}%`);
+}
+
+function startInterval() {
   playInterval = setInterval(() => {
     if (current < lyrics.length - 1) {
       current++;
@@ -81,7 +93,13 @@ function startPlay() {
     } else {
       stopPlay();
     }
-  }, 2000);
+  }, getDelay());
+}
+
+function startPlay() {
+  isPlaying = true;
+  updateUI();
+  startInterval();
 }
 
 btnPrev.addEventListener('click', () => {
@@ -118,5 +136,18 @@ document.addEventListener('keydown', (e) => {
   }
 });
 
+speedSlider.addEventListener('input', () => {
+  speedMultiplier = parseFloat(speedSlider.value);
+  const label = `${speedMultiplier}×`;
+  speedValue.textContent = label;
+  speedSlider.setAttribute('aria-valuetext', label);
+  updateSliderFill();
+  if (isPlaying) {
+    clearInterval(playInterval);
+    startInterval();
+  }
+});
+
 // Initial render
+updateSliderFill();
 showLine(current, false);

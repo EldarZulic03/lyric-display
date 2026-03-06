@@ -38,6 +38,14 @@
       <button id="btn-next" aria-label="Next line (Right arrow)">Next</button>
     </div>
 
+    <div class="speed-wrap">
+      <span class="speed-label-text">Speed</span>
+      <input type="range" id="speed-slider"
+             min="0.5" max="2" step="0.25" value="1"
+             aria-label="Playback speed" aria-valuetext="1×">
+      <span id="speed-value">1×</span>
+    </div>
+
     <div class="kbd-hints" aria-label="Keyboard shortcuts">
       <span class="kbd-hint"><kbd>←</kbd> Previous</span>
       <span class="kbd-hint"><kbd>Space</kbd> Play / Pause</span>
