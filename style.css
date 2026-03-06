@@ -1,0 +1,295 @@
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --bg:         #0c0c0e;
+  --surface:    #13131a;
+  --border:     rgba(255,255,255,0.07);
+  --accent:     #a78bfa;
+  --accent-dim: rgba(167,139,250,0.15);
+  --text:       #e8e6f0;
+  --muted:      #5a5870;
+  --faint:      #2a2838;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Inter', sans-serif;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 24px 16px;
+}
+
+/* Subtle radial glow behind the card */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(ellipse 60% 50% at 50% 40%,
+    rgba(167,139,250,0.06) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+/* ── Card ── */
+.card {
+  position: relative;
+  width: 100%;
+  max-width: 560px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 48px 40px 40px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 36px;
+  box-shadow:
+    0 0 0 1px rgba(167,139,250,0.04),
+    0 24px 64px rgba(0,0,0,0.5);
+}
+
+/* ── Header ── */
+.card-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+}
+
+.note-icon {
+  font-size: 1.4rem;
+  opacity: 0.35;
+  user-select: none;
+}
+
+.card-title {
+  font-family: 'Inter', sans-serif;
+  font-weight: 300;
+  font-size: 0.7rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* ── Lyric stage ── */
+.lyric-stage {
+  width: 100%;
+  min-height: 120px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 0 8px;
+}
+
+#line-number {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.65rem;
+  font-weight: 300;
+  letter-spacing: 0.2em;
+  color: var(--accent);
+  opacity: 0.5;
+  transition: opacity 0.4s ease;
+}
+
+#lyric-display {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: clamp(1.3rem, 4vw, 1.85rem);
+  font-weight: 400;
+  line-height: 1.4;
+  text-align: center;
+  color: var(--text);
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 0.35s ease, transform 0.35s ease;
+}
+
+#lyric-display.fade {
+  opacity: 0;
+  transform: translateY(10px);
+}
+
+/* Spacer lines (♪) rendered smaller */
+#lyric-display.is-spacer {
+  font-size: 1rem;
+  color: var(--muted);
+  font-style: italic;
+}
+
+/* ── Progress bar ── */
+.progress-wrap {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+#progress-bar-track {
+  width: 100%;
+  height: 2px;
+  background: var(--faint);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+#progress-bar-fill {
+  height: 100%;
+  background: var(--accent);
+  border-radius: 2px;
+  width: 0%;
+  transition: width 0.35s ease;
+  opacity: 0.6;
+}
+
+#progress {
+  font-size: 0.7rem;
+  font-weight: 300;
+  letter-spacing: 0.12em;
+  color: var(--muted);
+}
+
+/* ── Controls ── */
+#controls {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  width: 100%;
+  justify-content: center;
+}
+
+button {
+  font-family: 'Inter', sans-serif;
+  font-weight: 400;
+  font-size: 0.75rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  cursor: pointer;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--muted);
+  padding: 11px 22px;
+  transition: border-color 0.2s, color 0.2s, background 0.2s, opacity 0.2s;
+}
+
+button:not(:disabled):hover {
+  border-color: rgba(255,255,255,0.18);
+  color: var(--text);
+  background: rgba(255,255,255,0.04);
+}
+
+button:disabled {
+  opacity: 0.2;
+  cursor: default;
+}
+
+/* Prev / Next chevrons */
+#btn-prev::before { content: '‹ '; }
+#btn-next::after  { content: ' ›'; }
+
+/* Play/Pause pill */
+#btn-play {
+  min-width: 110px;
+  padding: 13px 28px;
+  border-color: rgba(167,139,250,0.3);
+  color: var(--accent);
+  border-radius: 999px;
+  font-size: 0.8rem;
+}
+
+#btn-play::before {
+  content: '▶  ';
+  font-size: 0.65rem;
+}
+
+#btn-play.playing {
+  background: var(--accent-dim);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+#btn-play.playing::before {
+  content: '⏸  ';
+}
+
+#btn-play:not(:disabled):hover {
+  background: var(--accent-dim);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+/* ── Focus styles (keyboard navigation) ── */
+button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+button:focus:not(:focus-visible) {
+  outline: none;
+}
+
+/* ── Keyboard hint strip ── */
+.kbd-hints {
+  display: flex;
+  gap: 20px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.kbd-hint {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.65rem;
+  color: var(--muted);
+  letter-spacing: 0.05em;
+}
+
+kbd {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--faint);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-bottom-width: 2px;
+  border-radius: 5px;
+  padding: 2px 7px;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.6rem;
+  font-weight: 400;
+  color: var(--muted);
+  line-height: 1.6;
+  white-space: nowrap;
+}
+
+/* ── Responsive ── */
+@media (max-width: 480px) {
+  .card {
+    padding: 36px 24px 32px;
+    gap: 28px;
+    border-radius: 16px;
+  }
+
+  button {
+    padding: 10px 16px;
+    font-size: 0.7rem;
+  }
+
+  #btn-play {
+    min-width: 96px;
+    padding: 12px 22px;
+  }
+}
+
+@media (max-width: 320px) {
+  #controls { gap: 8px; }
+  button { padding: 9px 12px; }
+}

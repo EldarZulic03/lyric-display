@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lyrics Display</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Inter:wght@300;400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <main class="card" aria-label="Lyrics player">
+    <div class="card-header" aria-hidden="true">
+      <div class="note-icon">♩</div>
+      <div class="card-title">Now Playing</div>
+    </div>
+
+    <div class="lyric-stage">
+      <span id="line-number" aria-hidden="true"></span>
+      <div id="lyric-display"
+           role="status"
+           aria-live="polite"
+           aria-atomic="true"></div>
+    </div>
+
+    <div class="progress-wrap">
+      <div id="progress-bar-track" aria-hidden="true">
+        <div id="progress-bar-fill"></div>
+      </div>
+      <div id="progress" aria-live="polite" aria-atomic="true"></div>
+    </div>
+
+    <div id="controls" role="group" aria-label="Playback controls">
+      <button id="btn-prev" aria-label="Previous line (Left arrow)">Prev</button>
+      <button id="btn-play" aria-label="Play (Space)">Play</button>
+      <button id="btn-next" aria-label="Next line (Right arrow)">Next</button>
+    </div>
+
+    <div class="kbd-hints" aria-label="Keyboard shortcuts">
+      <span class="kbd-hint"><kbd>←</kbd> Previous</span>
+      <span class="kbd-hint"><kbd>Space</kbd> Play / Pause</span>
+      <span class="kbd-hint"><kbd>→</kbd> Next</span>
+    </div>
+  </main>
+
+  <script src="app.js"></script>
+
+</body>
+</html>
